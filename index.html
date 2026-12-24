@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Dear SIRIE</title>
+<meta name="claude:search" content="An animated, colourful Christmas world tour website. Scroll through a 3D-style snow town, eleven countries with a character each, mini games, a photo wall, a secret letter, a secret room and fireworks.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&family=Baloo+2:wght@500;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="glow.css">
+<link rel="stylesheet" href="reel.css">
+</head>
+<body>
+<canvas id="snow"></canvas><canvas id="fx"></canvas>
+<div id="hud"><button id="lights" title="Jama ki hui roshniyan">✨ 0/11</button><button id="snd" aria-pressed="false">🔇 Music</button><button id="nav">🗺️ Map</button></div>
+<nav id="menu"></nav>
+<svg id="flyer" viewBox="-380 -130 1100 280" aria-hidden="true"></svg>
+<button id="boo" aria-label="Boo bhoot"></button><div id="booSay">Boo! 👻 Main Boo hoon, tumhara guide.</div>
+
+<section id="cover" data-name="🎄 Start" data-snow="soft"></section>
+
+<section id="town" data-name="🏘️ Town" data-snow="soft">
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="over top"><h2>Snowflake Town</h2><p>Christmas aane mein bas itna time baaki hai. Dabbe par tap karo! ⏰</p><div id="count"></div></div>
+  <div class="over bot"><button id="sleighBtn">🛷 Santa ko bulao!</button></div>
+</section>
+
+<section id="advent" class="center" data-name="🚪 Advent" data-snow="soft">
+  <h2>24 Jaadui Darwaze</h2><p>Aaj tak ke darwaze khul sakte hain. Har ek ke peeche SIRIE ke liye kuch hai 🎁</p>
+  <div id="doors"></div><div class="panel" id="doorMsg">Koi darwaza kholo... 👆</div>
+</section>
+
+<section id="night" data-name="🌠 Night Sky" data-snow="none">
+  <canvas id="skyc"></canvas>
+  <div class="over top"><h2>Jaadui Aasman</h2><p>Toot-te taare ko tap karo aur wish maango 🌠 Khali aasman par tap karo toh naya taara girega.</p><p id="wishCount">Pakde hue taare: 0</p></div>
+</section>
+
+<section id="home" data-name="🎅 Santa Ghar" data-snow="none">
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
+  <div class="over top"><h2>Santa ka Ghar</h2><p>Tree, gifts aur snowman, sab par tap karo! 🎄🎁⛄</p><div class="panel" id="homeMsg">Ho ho ho! SIRIE, andar aao. Meri 11 jaadui roshniyan toofan mein bikhar gayi hain... 😢 Duniya ghoom kar unhe wapas laane mein meri madad karo!</div></div>
+</section>
+
+<div id="worlds"></div>
+
+<section id="games" class="center" data-name="🎮 Games" data-snow="soft">
+  <h2>Elf Arcade</h2><p>Teen games, koi jaldi nahi 😄</p>
+  <div class="games">
+    <div class="game"><h3>🎁 Gift Catcher</h3><p>Ungli ya mouse se basket hilao. Koyla mat pakdo!</p><canvas id="catch" width="420" height="380"></canvas><p id="catchInfo">Score: 0</p><button id="catchBtn">▶️ Khelo</button></div>
+    <div class="game"><h3>🧠 Jodi Milao</h3><p>Ek jaisi do tasveerein dhoondho.</p><div class="grid4" id="memo"></div><p id="memoInfo">Chaal: 0</p><button id="memoBtn">🔁 Dobara</button></div>
+    <div class="game"><h3>👻 Boo Pakdo</h3><p>20 second mein jitne bhoot pakad sako!</p><div class="grid3" id="whack"></div><p id="whackInfo">Score: 0</p><button id="whackBtn">▶️ Khelo</button></div>
+  </div>
+</section>
+
+<section id="memories" class="center" data-name="📸 Yaadein" data-snow="soft">
+  <h2>Yaadon ki Deewar</h2><p>Photo palatne ke liye tap karo. Apni photos bhi jod sakte ho (woh sirf isi device par rehti hain).</p>
+  <div class="polas" id="polas"></div>
+  <p><label><button id="addBtn">➕ Photo jodo</button><input type="file" id="file" accept="image/*" multiple hidden></label></p>
+</section>
+
+<section id="letter" class="center" data-name="💌 Chitthi" data-snow="soft">
+  <h2>Ek Secret Chitthi</h2><p>Mohar (seal) par tap karo...</p>
+  <div class="env" id="env" tabindex="0" role="button" aria-label="Chitthi kholo"><div class="back"></div><div class="peek"></div><div class="front"></div><div class="flap"></div><div class="seal">❤️</div></div>
+  <div id="paper"></div>
+</section>
+
+<section id="secret" class="center" data-name="🗝️ Secret Room" data-snow="sparkle">
+  <h2>Secret Room</h2><p id="lockMsg"></p>
+  <div id="door" class="vault" tabindex="0" role="button" aria-label="Secret darwaza"></div>
+  <div id="room"></div>
+</section>
+
+<section id="finale" data-name="🎆 Finale" data-snow="none">
+  <canvas id="fw"></canvas>
+  <div class="center">
+    <h2>Merry Christmas, SIRIE!</h2>
+    <p>Aasman par tap karo aur patakhe chhodo 🎆</p>
+    <p class="panel">Tumhare Christmas mein China ki shanti, India ki roshni, Japan ka saath, Philippines ki umeed, Germany ka pyaar, France ki khoobsurti, London ki dosti, Sweden ki himmat, Mexico ki khushi, New York ke sapne aur Sydney ki aazadi ho. 💖</p>
+    <input type="text" id="wish" maxlength="60" placeholder="Apni wish likho..." aria-label="Apni wish likho">
+    <p><button id="wishBtn">🏮 Wish udaao</button> <button id="boom">🎆 Grand Fireworks</button> <button id="again">⬆️ Shuru se</button></p>
+  </div>
+</section>
+
+<script src="art.js"></script>
+<script src="worlds.js"></script>
+<script src="app.js"></script>
+<script src="glow.js"></script>
+<script src="beats.js"></script>
+<script src="reel.js"></script>
+<script src="choice.js"></script>
+<script src="live.js"></script>
+</body>
+</html>

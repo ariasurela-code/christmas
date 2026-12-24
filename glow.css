@@ -1,0 +1,16 @@
+html,body{background:#03040c}
+body{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px}
+h1,h2,h3,.fancy{font-family:'Great Vibes',cursive;font-weight:400}
+.l{color:#f4efff!important;text-shadow:0 0 10px #ff8fc766!important;-webkit-text-stroke:0!important}
+h1 .l,h2 .l{color:#ffe3f0!important;text-shadow:0 0 8px #fff8,0 0 28px #ff5ca8!important}
+button{border:1px solid #ffc4e0aa;background:#120c24cc;box-shadow:0 0 16px #ff5ca855}
+.panel,#menu,.world .card{background:#080a18e0!important;border:1px solid #b9d8ff55!important;border-image:none!important;border-radius:18px;box-shadow:0 0 30px #6ea8ff22}
+svg.scene>:not(g){filter:brightness(.26) saturate(.8)}
+svg.scene>g:not(.hit){filter:brightness(.4) saturate(.9)}
+svg.scene>g:has(.hero){filter:none}
+.dots{animation:tw 2.4s ease-in-out infinite alternate}.dots+.dots{animation-delay:-2.4s}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+#cover>svg{display:none}
+#bloom{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#cover .inner{pointer-events:none;justify-content:space-between;padding-top:8vh}
+#cover .inner button{pointer-events:auto}#cover h1{font-size:clamp(60px,12vw,150px)}
